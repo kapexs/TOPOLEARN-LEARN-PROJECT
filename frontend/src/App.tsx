@@ -1,6 +1,7 @@
 ﻿import { useState } from "react";
 import WorkspacePage from "./pages/WorkspacePage";
 import MapObservation from "./modules/map-observation/MapObservation";
+import MapMeasurement from "./modules/map-measurement/MapMeasurement";
 import {
   LayoutDashboard,
   BookOpen,
@@ -92,7 +93,9 @@ function App() {
 
   const startModule = (title: string) => {
     setActiveModule(title);
-    setNotice(`${title} selected. Your learning workspace is being prepared.`);
+    setActivePage(title);
+    setMenuOpen(false);
+    setNotice("");
   };
 
   return (
@@ -519,6 +522,8 @@ function App() {
             </>
           ) : activePage === "Map Observation" ? (
             <MapObservation />
+          ) : activePage === "Map Measurement" ? (
+            <MapMeasurement />
           ) : (
             <WorkspacePage page={activePage} />
           )}
