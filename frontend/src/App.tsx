@@ -2,6 +2,8 @@
 import WorkspacePage from "./pages/WorkspacePage";
 import MapObservation from "./modules/map-observation/MapObservation";
 import MapMeasurement from "./modules/map-measurement/MapMeasurement";
+import MapInterpretation from "./modules/map-interpretation/MapInterpretation";
+import MapInference from "./modules/map-inference/MapInference";
 import {
   LayoutDashboard,
   BookOpen,
@@ -524,6 +526,10 @@ function App() {
             <MapObservation />
           ) : activePage === "Map Measurement" ? (
             <MapMeasurement />
+          ) : activePage === "Map Interpretation" ? (
+            <MapInterpretation />
+          ) : activePage === "Map Inference" ? (
+            <MapInference />
           ) : (
             <WorkspacePage page={activePage} />
           )}
