@@ -46,3 +46,7 @@ htmlcov/
 frontend/src/*.backup*.tsx
 frontend/src/*.before-*.tsx
 frontend/src/*.backup*.css
+
+# Local database files
+*.sqlite3
+*.db
