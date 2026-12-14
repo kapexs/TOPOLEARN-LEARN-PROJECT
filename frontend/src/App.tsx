@@ -4,6 +4,9 @@ import MapObservation from "./modules/map-observation/MapObservation";
 import MapMeasurement from "./modules/map-measurement/MapMeasurement";
 import MapInterpretation from "./modules/map-interpretation/MapInterpretation";
 import MapInference from "./modules/map-inference/MapInference";
+import AssessmentFeedback from "./modules/assessment-feedback/AssessmentFeedback";
+import MyLearning from "./modules/my-learning/MyLearning";
+import Feedback from "./modules/feedback/Feedback";
 import {
   LayoutDashboard,
   BookOpen,
@@ -522,6 +525,14 @@ function App() {
                 <p>Developed by KAPEXS TECHNOLOGIES</p>
               </footer>
             </>
+          ) : activePage === "My Learning" ? (
+            <MyLearning
+              onOpenModule={(title) =>
+                startModule(
+                  title === "Assessment & Feedback" ? "Assessments" : title,
+                )
+              }
+            />
           ) : activePage === "Map Observation" ? (
             <MapObservation />
           ) : activePage === "Map Measurement" ? (
@@ -530,6 +541,10 @@ function App() {
             <MapInterpretation />
           ) : activePage === "Map Inference" ? (
             <MapInference />
+          ) : activePage === "Assessments" ? (
+            <AssessmentFeedback />
+          ) : activePage === "Feedback" ? (
+            <Feedback />
           ) : (
             <WorkspacePage page={activePage} />
           )}
