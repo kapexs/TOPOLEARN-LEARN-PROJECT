@@ -7,9 +7,14 @@ from rest_framework.views import APIView
 from .models import User
 from .serializers import (
     UserRegistrationSerializer,
+    AdministratorRegistrationSerializer,
     UserProfileSerializer,
+    UserRoleUpdateSerializer,
 )
-from .permissions import IsProjectOwnerOrAdministrator
+from .permissions import (
+    IsProjectOwner,
+    IsProjectOwnerOrAdministrator,
+)
 
 
 class UserRegistrationView(generics.CreateAPIView):
@@ -17,11 +22,17 @@ class UserRegistrationView(generics.CreateAPIView):
     permission_classes = [AllowAny]
 
 
+class AdministratorRegistrationView(generics.CreateAPIView):
+    serializer_class = AdministratorRegistrationSerializer
+    permission_classes = [IsAuthenticated, IsProjectOwner]
+
+
 class UserProfileView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
         serializer = UserProfileSerializer(request.user)
+
         return Response({
             "success": True,
             "user": serializer.data,
@@ -44,3 +55,19 @@ class UserManagementView(generics.ListAPIView):
             "total_users": queryset.count(),
             "users": serializer.data,
         })
+
+
+
+class UserRoleUpdateView(generics.UpdateAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserRoleUpdateSerializer
+    permission_classes = [IsAuthenticated, IsProjectOwner]
+
+    http_method_names = ["patch", "options", "head"]
+
+    def get_queryset(self):
+        return User.objects.exclude(
+            role=User.Role.PROJECT_OWNER
+        ).exclude(
+            id=self.request.user.id
+        )
